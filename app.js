@@ -739,7 +739,15 @@ const resetApp = () => {
                 </button>
             </div>
 
-
+                <div style={{ marginTop: "15px", padding: "12px", background: "#f5f7ff", borderRadius: "12px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+                    <div><strong>Total items:</strong> {totalItems}</div>
+                    <div>
+                      <strong>Estimated total:</strong>{" "}
+                      {estimatedTotal > 0 ? `$${estimatedTotal.toFixed(2)}` : "—"}
+                    </div>
+                  </div>
+                </div>
             <h2 style={{ marginBottom: "15px" }}>Add Items</h2>
             <div className="search-section">
               <input
@@ -942,15 +950,7 @@ const resetApp = () => {
                   );
                 })}
 
-                <div style={{ marginTop: "15px", padding: "12px", background: "#f5f7ff", borderRadius: "12px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
-                    <div><strong>Total items:</strong> {totalItems}</div>
-                    <div>
-                      <strong>Estimated total:</strong>{" "}
-                      {estimatedTotal > 0 ? `$${estimatedTotal.toFixed(2)}` : "—"}
-                    </div>
-                  </div>
-                </div>
+
               </div>
             )}
           </div>
@@ -959,6 +959,23 @@ const resetApp = () => {
 {/* Shopping Mode (ALL ITEMS + THUMBNAILS + UNDO) */}
 {step === "shopping-mode" && (
   <div className="shopping-mode">
+                    <div style={{ marginTop: "15px", padding: "12px", background: "#f5f7ff", borderRadius: "12px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+                    <div><strong>Total items:</strong> {totalItems}</div>
+                    <div>
+                      <strong>Estimated total:</strong>{" "}
+                      {estimatedTotal > 0 ? `$${estimatedTotal.toFixed(2)}` : "—"}
+                    </div>
+                  </div>
+                </div>
+
+                    <button
+      className="btn btn-secondary"
+      onClick={() => setStep("item-search")}
+      style={{ marginTop: "15px" }}
+    >
+      ← Back to List
+    </button>
     <div
       className="progress"
       style={{
@@ -1064,13 +1081,7 @@ const resetApp = () => {
       </div>
     )}
 
-    <button
-      className="btn btn-secondary"
-      onClick={() => setStep("item-search")}
-      style={{ marginTop: "15px" }}
-    >
-      ← Back to List
-    </button>
+
   </div>
 )}
 
