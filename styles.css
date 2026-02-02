@@ -79,7 +79,6 @@ input[type="text"]:focus {
 .btn-secondary {
     background: #6c757d;
     color: white;
-    margin-left: 10px;
 }
 
 .btn-secondary:hover {
